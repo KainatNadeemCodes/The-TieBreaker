@@ -91,7 +91,7 @@ async function startServer() {
         };
       } else {
         // Comparison/General
-        prompt = `Perform a comparison analysis or detailed breakdown for the following decision: "${decision}". If there are clear options, compare them. If not, provide dynamic comparison categories.`;
+        prompt = `Perform a comparison analysis or detailed breakdown for the following decision: "${decision}". If there are obvious options being compared, weigh them. If not, generate rich dynamic comparison categories. Ensure to Rate the viability/alignment of each category on a scale of 1 to 10, and also generate 3 to 5 key analytical comparison metrics with percentage scores (from 10 to 100) to showcase on a visual performance chart.`;
         responseSchema = {
           type: Type.OBJECT,
           properties: {
@@ -103,8 +103,24 @@ async function startServer() {
                 type: Type.OBJECT,
                 properties: {
                   name: { type: Type.STRING },
-                  details: { type: Type.ARRAY, items: { type: Type.STRING } }
-                }
+                  details: { type: Type.ARRAY, items: { type: Type.STRING } },
+                  score: { type: Type.INTEGER, description: "A priority/favorability score from 1 to 10 for this category." },
+                  ratingLabel: { type: Type.STRING, description: "Short assessment e.g. 'Strong', 'Moderate', 'Vulnerable'." }
+                },
+                required: ["name", "details", "score", "ratingLabel"]
+              }
+            },
+            comparisonMetrics: {
+              type: Type.ARRAY,
+              description: "A list of 3 to 5 overarching comparison metrics showing viability/cost/satisfaction metrics.",
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  metricName: { type: Type.STRING, description: "e.g., 'Financial Viability', 'Time Efficiency', 'Risk Avoidance', 'Growth Potential'" },
+                  score: { type: Type.INTEGER, description: "Critical score rating from 10 to 100 for this dimension." },
+                  explanation: { type: Type.STRING, description: "Brief sentence explaining why this score was assigned." }
+                },
+                required: ["metricName", "score"]
               }
             },
             conclusion: { type: Type.STRING }

@@ -1,21 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap');
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Playfair Display", Georgia, serif;
+
+  /* Theme-specific semantic variables */
+  --color-primary-text: var(--theme-primary-text);
+  --color-primary-bg: var(--theme-primary-bg);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-primary-ring: var(--theme-primary-ring);
+  --color-badge-bg: var(--theme-badge-bg);
+  --color-badge-text: var(--theme-badge-text);
+  --color-theme-border: var(--theme-card-border);
+  --color-verdict-bg: var(--theme-verdict-bg);
+  --color-verdict-text: var(--theme-verdict-text);
+  --color-accent-text: var(--theme-accent-text);
+  --color-icon-color: var(--theme-icon-color);
+  
+  /* Layout semantic variables */
+  --color-semantic-bg: var(--theme-semantic-bg);
+  --color-semantic-text-main: var(--theme-semantic-text-main);
+  --color-semantic-text-secondary: var(--theme-semantic-text-secondary);
 }
 
 @layer base {
   body {
-    @apply bg-[#F9FAFB] text-[#111827] font-sans antialiased;
+    @apply bg-semantic-bg text-semantic-text-main font-sans antialiased;
   }
 }
 
 .glass-card {
-  @apply bg-white/80 backdrop-blur-md border border-gray-200/50 shadow-sm transition-all duration-300;
+  @apply bg-white/85 dark:bg-gray-900/60 backdrop-blur-md border border-theme-border shadow-sm transition-all duration-300;
 }
 
 .swot-grid {
@@ -29,3 +49,4 @@
     text-wrap: balance;
   }
 }
+
