@@ -41,7 +41,7 @@ async function startServer() {
         throw new Error("GEMINI_API_KEY is not configured in the environment.");
       }
 
-      console.log(`[API] Calling Gemini with model gemini-3-flash-preview...`);
+      console.log(`[API] Calling Gemini with model gemini-2.5-flash...`);
       let responseSchema;
       let prompt;
 
@@ -136,7 +136,7 @@ async function startServer() {
       while (retryCount <= MAX_RETRIES) {
         try {
           response = await ai.models.generateContent({
-            model: "gemini-3-flash-preview",
+            model: "gemini-2.5-flash",
             contents: prompt,
             config: {
               responseMimeType: "application/json",

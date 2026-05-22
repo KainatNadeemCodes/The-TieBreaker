@@ -150,7 +150,7 @@ export default function PastAnalysesDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-gray-950 shadow-2xl z-50 flex flex-col border-l border-gray-150 dark:border-gray-800 text-gray-900 dark:text-gray-100"
+            className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-gray-950 shadow-2xl z-50 flex flex-col border-l border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100"
             id="past-analyses-drawer"
           >
             {/* Header */}
@@ -240,7 +240,7 @@ export default function PastAnalysesDrawer({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.2 }}
-                      className="p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-150 dark:border-gray-850 hover:border-indigo-200 dark:hover:border-indigo-805 shadow-sm hover:shadow-md transition-all relative group flex flex-col gap-3"
+                      className="p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:border-indigo-200 dark:hover:border-indigo-800 shadow-sm hover:shadow-md transition-all relative group flex flex-col gap-3"
                     >
                       {/* Top Action Ribbon */}
                       <div className="flex items-center justify-between">
